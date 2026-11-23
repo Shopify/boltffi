@@ -65,7 +65,7 @@ install_and_check() {
         "$ruby_command" -S gem install --local --no-document "$work_directory/fixture.gem"
     GEM_HOME="$install_directory/gems" \
     GEM_PATH="$install_directory/gems:$("$ruby_command" -e 'print Gem.default_dir')" \
-        "$ruby_command" -e 'require "boltffi_ruby_fixture"; raise "BoltffiRubyFixture is not defined" unless defined?(BoltffiRubyFixture)'
+        "$ruby_command" -e 'require "boltffi_ruby_fixture"; raise "BoltffiRubyFixture.add(2, 3) is not 5" unless BoltffiRubyFixture.add(2, 3) == 5'
 }
 
 install_and_check plain
